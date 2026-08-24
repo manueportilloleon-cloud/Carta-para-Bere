@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Una carta para ti ❤️</title>
+
+<title>Para ti ❤️</title>
 
 <style>
 * {
@@ -13,112 +14,139 @@
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffd6df, #fff5f7);
+    color: #4b2630;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 20px;
-    overflow-x: hidden;
+    padding: 25px 15px;
 }
 
 .contenedor {
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
+    margin: auto;
+}
+
+.encabezado {
     text-align: center;
+    margin-bottom: 20px;
+}
+
+.corazon {
+    font-size: 45px;
 }
 
 h1 {
-    color: white;
+    color: #c83d5b;
+    margin: 5px 0;
     font-size: 30px;
-    margin-bottom: 10px;
 }
 
 .subtitulo {
-    color: white;
-    font-size: 16px;
-    margin-bottom: 25px;
+    color: #8d6971;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
 }
 
-.carta {
-    background: rgba(255,255,255,0.95);
+.tarjeta {
+    background: rgba(255,255,255,.95);
+    padding: 25px;
     border-radius: 22px;
-    padding: 25px 20px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    box-shadow: 0 12px 35px rgba(150,50,80,.15);
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid #edb7c3;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 12px;
+    font-family: Arial, sans-serif;
 }
 
 textarea {
-    width: 100%;
-    min-height: 280px;
+    min-height: 300px;
     resize: vertical;
-    border: 2px solid #ff9aaa;
-    border-radius: 15px;
-    padding: 15px;
-    font-size: 16px;
-    font-family: Arial, sans-serif;
-    outline: none;
-    line-height: 1.5;
+    font-family: Georgia, serif;
+    line-height: 1.7;
 }
 
+input:focus,
 textarea:focus {
-    border-color: #ff4f70;
+    border-color: #d94b6a;
 }
 
 button {
     width: 100%;
-    margin-top: 15px;
+    border: 0;
+    border-radius: 14px;
     padding: 15px;
-    border: none;
-    border-radius: 15px;
-    background: #ff4f70;
+    margin-top: 8px;
+    background: #d94b6a;
     color: white;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: scale(.98);
+}
+
+.secundario {
+    background: #777;
+}
+
+.oculto {
+    display: none;
 }
 
 .mensaje {
-    display: none;
-    margin-top: 20px;
-    color: #ff3f63;
+    text-align: center;
+    margin-top: 15px;
+    color: #c83d5b;
+    font-family: Arial, sans-serif;
+}
+
+.enlace {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fff0f3;
+    border-radius: 12px;
+    word-break: break-all;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.carta-leer {
+    white-space: pre-wrap;
+    line-height: 1.8;
+    font-size: 19px;
+    min-height: 300px;
+}
+
+.firma {
+    text-align: right;
+    margin-top: 25px;
+    color: #c83d5b;
     font-size: 18px;
-    font-weight: bold;
 }
 
-.corazon {
-    position: fixed;
-    bottom: -20px;
-    animation: subir 5s linear forwards;
-    pointer-events: none;
-}
+@media(max-width:400px) {
 
-@keyframes subir {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@media (max-width: 400px) {
     h1 {
         font-size: 26px;
     }
 
-    .carta {
-        padding: 20px 15px;
+    .tarjeta {
+        padding: 20px;
     }
 
     textarea {
-        min-height: 250px;
+        min-height: 270px;
     }
 }
 </style>
@@ -128,55 +156,395 @@ button:active {
 
 <div class="contenedor">
 
-    <h1>💌 Una carta para ti ❤️</h1>
-
-    <div class="subtitulo">
-        Escribe aquí todo lo que sientes...
+    <div class="encabezado">
+        <div class="corazon">❤️</div>
+        <h1 id="titulo">Para ti</h1>
+        <div class="subtitulo">
+            Una pequeña carta hecha con mucho amor
+        </div>
     </div>
 
-    <div class="carta">
 
-        <textarea id="cartaTexto"
-        placeholder="Mi amor...
+    <!-- LOGIN -->
 
-Quiero decirte que..."></textarea>
+    <div id="login" class="tarjeta">
 
-        <button onclick="mostrarMensaje()">
-            ❤️ Terminé mi carta
+        <h2>🔐 Mi espacio</h2>
+
+        <p>
+            Inicia sesión para escribir y guardar una carta.
+        </p>
+
+        <input
+            type="email"
+            id="correo"
+            placeholder="Tu correo"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Tu contraseña"
+        >
+
+        <button onclick="iniciarSesion()">
+            ❤️ Entrar
         </button>
 
-        <div class="mensaje" id="mensaje">
-            Te amo muchísimo ❤️
+        <div id="mensajeLogin" class="mensaje"></div>
+
+    </div>
+
+
+    <!-- ESCRIBIR CARTA -->
+
+    <div id="editor" class="tarjeta oculto">
+
+        <h2>💌 Escribe tu carta</h2>
+
+        <textarea
+            id="textoCarta"
+            placeholder="Mi amor...
+
+Hoy quiero decirte que...
+
+Desde que llegaste a mi vida...
+
+❤️"></textarea>
+
+        <button onclick="guardarCarta()">
+            💕 Guardar y crear enlace
+        </button>
+
+        <button
+            class="secundario"
+            onclick="cerrarSesion()">
+            Cerrar sesión
+        </button>
+
+        <div id="resultado" class="oculto">
+
+            <div class="mensaje">
+                💌 ¡Tu carta está lista!
+            </div>
+
+            <div
+                id="enlace"
+                class="enlace">
+            </div>
+
+            <button onclick="copiarEnlace()">
+                📋 Copiar enlace
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CARTA PARA LEER -->
+
+    <div id="lector" class="tarjeta oculto">
+
+        <h2>💌 Para ti, mi amor</h2>
+
+        <div
+            id="cartaMostrada"
+            class="carta-leer">
+        </div>
+
+        <div class="firma">
+            Con mucho amor ❤️
         </div>
 
     </div>
 
 </div>
 
-<script>
-function mostrarMensaje() {
 
-    const mensaje = document.getElementById("mensaje");
-    mensaje.style.display = "block";
+<script type="module">
 
-    for (let i = 0; i < 20; i++) {
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 
-        const corazon = document.createElement("div");
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 
-        corazon.className = "corazon";
-        corazon.innerHTML = "❤️";
+import {
+    getDatabase,
+    ref,
+    push,
+    get
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
 
-        corazon.style.left = Math.random() * 100 + "vw";
-        corazon.style.fontSize = (15 + Math.random() * 25) + "px";
-        corazon.style.animationDuration = (3 + Math.random() * 3) + "s";
 
-        document.body.appendChild(corazon);
+const firebaseConfig = {
 
-        setTimeout(() => {
-            corazon.remove();
-        }, 6000);
-    }
+    apiKey: "AIzaSyCICssbt45877IJFup3emFdzgHFLjT0zpw",
+
+    authDomain:
+        "carta-para-bere.firebaseapp.com",
+
+    databaseURL:
+        "https://carta-para-bere-default-rtdb.firebaseio.com",
+
+    projectId:
+        "carta-para-bere",
+
+    storageBucket:
+        "carta-para-bere.firebasestorage.app",
+
+    messagingSenderId:
+        "92561539380",
+
+    appId:
+        "1:92561539380:web:99bf0bc324a1da2fbf6561",
+
+    measurementId:
+        "G-D46BSB7B94"
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const database = getDatabase(app);
+
+
+/* -------------------------
+   COMPROBAR SI ES UNA CARTA
+-------------------------- */
+
+const parametros =
+    new URLSearchParams(window.location.search);
+
+const cartaId =
+    parametros.get("carta");
+
+
+if (cartaId) {
+
+    mostrarCarta(cartaId);
+
+} else {
+
+    document
+        .getElementById("login")
+        .classList.remove("oculto");
+
 }
+
+
+/* -------------------------
+   INICIAR SESIÓN
+-------------------------- */
+
+window.iniciarSesion = async function() {
+
+    const correo =
+        document.getElementById("correo").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const mensaje =
+        document.getElementById("mensajeLogin");
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            correo,
+            password
+        );
+
+        document
+            .getElementById("login")
+            .classList.add("oculto");
+
+        document
+            .getElementById("editor")
+            .classList.remove("oculto");
+
+    } catch(error) {
+
+        mensaje.textContent =
+            "❌ Correo o contraseña incorrectos.";
+
+    }
+
+};
+
+
+/* -------------------------
+   GUARDAR CARTA
+-------------------------- */
+
+window.guardarCarta = async function() {
+
+    const texto =
+        document.getElementById("textoCarta").value.trim();
+
+    if (!texto) {
+
+        alert("Primero escribe tu carta ❤️");
+
+        return;
+    }
+
+
+    const usuario = auth.currentUser;
+
+    if (!usuario) {
+
+        alert("Primero inicia sesión.");
+
+        return;
+    }
+
+
+    try {
+
+        const cartasRef =
+            ref(database, "cartas");
+
+        const nuevaCarta =
+            await push(cartasRef, {
+
+                texto: texto,
+
+                creadaPor: usuario.uid,
+
+                fecha: Date.now()
+
+            });
+
+
+        const id =
+            nuevaCarta.key;
+
+
+        const enlace =
+            window.location.origin +
+            window.location.pathname +
+            "?carta=" +
+            id;
+
+
+        document
+            .getElementById("resultado")
+            .classList.remove("oculto");
+
+
+        document
+            .getElementById("enlace")
+            .textContent = enlace;
+
+
+    } catch(error) {
+
+        alert(
+            "No se pudo guardar la carta. " +
+            error.message
+        );
+
+    }
+
+};
+
+
+/* -------------------------
+   COPIAR ENLACE
+-------------------------- */
+
+window.copiarEnlace = function() {
+
+    const enlace =
+        document.getElementById("enlace").textContent;
+
+    navigator.clipboard.writeText(enlace);
+
+    alert("❤️ Enlace copiado");
+
+};
+
+
+/* -------------------------
+   CERRAR SESIÓN
+-------------------------- */
+
+window.cerrarSesion = async function() {
+
+    await signOut(auth);
+
+    location.reload();
+
+};
+
+
+/* -------------------------
+   MOSTRAR CARTA
+-------------------------- */
+
+async function mostrarCarta(id) {
+
+    document
+        .getElementById("login")
+        .classList.add("oculto");
+
+    document
+        .getElementById("editor")
+        .classList.add("oculto");
+
+    document
+        .getElementById("lector")
+        .classList.remove("oculto");
+
+
+    try {
+
+        const cartaRef =
+            ref(database, "cartas/" + id);
+
+        const resultado =
+            await get(cartaRef);
+
+
+        if (resultado.exists()) {
+
+            const datos =
+                resultado.val();
+
+            document
+                .getElementById("cartaMostrada")
+                .textContent = datos.texto;
+
+        } else {
+
+            document
+                .getElementById("cartaMostrada")
+                .textContent =
+                "Esta carta ya no existe. 💔";
+
+        }
+
+
+    } catch(error) {
+
+        document
+            .getElementById("cartaMostrada")
+            .textContent =
+            "No se pudo abrir la carta.";
+
+    }
+
+}
+
 </script>
 
 </body>
