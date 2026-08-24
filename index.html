@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.carta {
+    background: rgba(255,255,255,0.95);
+    border-radius: 22px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+textarea {
+    width: 100%;
+    min-height: 280px;
+    resize: vertical;
+    border: 2px solid #ff9aaa;
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    line-height: 1.5;
+}
+
+textarea:focus {
+    border-color: #ff4f70;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: #ff4f70;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.mensaje {
+    display: none;
+    margin-top: 20px;
+    color: #ff3f63;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.corazon {
+    position: fixed;
+    bottom: -20px;
+    animation: subir 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .carta {
+        padding: 20px 15px;
+    }
+
+    textarea {
+        min-height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>💌 Una carta para ti ❤️</h1>
+
+    <div class="subtitulo">
+        Escribe aquí todo lo que sientes...
+    </div>
+
+    <div class="carta">
+
+        <textarea id="cartaTexto"
+        placeholder="Mi amor...
+
+Quiero decirte que..."></textarea>
+
+        <button onclick="mostrarMensaje()">
+            ❤️ Terminé mi carta
+        </button>
+
+        <div class="mensaje" id="mensaje">
+            Te amo muchísimo ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function mostrarMensaje() {
+
+    const mensaje = document.getElementById("mensaje");
+    mensaje.style.display = "block";
+
+    for (let i = 0; i < 20; i++) {
+
+        const corazon = document.createElement("div");
+
+        corazon.className = "corazon";
+        corazon.innerHTML = "❤️";
+
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = (15 + Math.random() * 25) + "px";
+        corazon.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 6000);
+    }
+}
+</script>
+
+</body>
+</html>
